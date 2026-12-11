@@ -1,0 +1,35 @@
+.examiner-app .examiner-header {
+  border-top: 3px solid #92232f;
+  border-bottom-color: #e6e6e6;
+}
+
+.ku-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 204px;
+  min-height: 44px;
+}
+
+.ku-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.examiner-header .ku-brand:focus-visible {
+  outline: 3px solid #92232f;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+  .ku-brand { width: 176px; }
+}
+
+@media (max-width: 700px) {
+  .ku-brand { width: 150px; }
+}
+
+@media (max-width: 380px) {
+  .ku-brand { width: 132px; }
+}

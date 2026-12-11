@@ -1,16 +1,12 @@
 node_modules/
 dist/
-.npm-cache/
-work/
+*.log
 .env*
-!.env.example
-*.private.json
 *.pem
-*.tsbuildinfo
+*.private.json
+# 논문·원전 문서 파일과 열람 서버에 올리는 자료(쪽 그림·쪽 글자·원전 쪽 그림)는 저장소에 넣지 않는다.
+.dataset/
 *.pdf
 *.hwp
 *.hwpx
-
-
-
 *.pptx

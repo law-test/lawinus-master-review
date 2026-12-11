@@ -1,9 +1,4 @@
 {
-  "supabase": {
-    "projectId": "cefaekvclooytgjkcqum",
-    "bucket": "master-review-documents",
-    "schema": "master_review_private"
-  },
   "github": {
     "owner": "law-test",
     "repository": "lawinus-master-review",
@@ -11,6 +6,26 @@
     "deploymentBranch": "gh-pages"
   },
   "domain": "master.lawinus.org",
-  "datasetId": "master-20261024-attached",
-  "state": "prepared"
+  "edition": "master-20261210",
+  "editionLabel": "2026. 12. 10. 최종심사본",
+  "thesisPdfSha256": "434d8f8a39b84e0b7c3a16e8910f2d999d3fd49afdf16bcc170c95e4070920d2",
+  "pages": 148,
+  "basedOn": {
+    "repository": "law-test/lawinus-paper-review",
+    "commit": "e7cbeebb227a7e309e41a5b4e17285d4757d2515",
+    "date": "2026-11-28"
+  },
+  "readerBackend": {
+    "projectId": "cefaekvclooytgjkcqum",
+    "functions": ["master-visit", "master-page", "master-notes"],
+    "bucket": "master-reader-media",
+    "bucketAccess": "private",
+    "schema": "master_reader_private",
+    "allowedOrigin": "https://master.lawinus.org"
+  },
+  "sources": {
+    "references": 78,
+    "withPageImages": 50,
+    "pageImages": 2165
+  }
 }

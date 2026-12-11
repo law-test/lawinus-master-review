@@ -1,83 +1,121 @@
-# 신현하의 석사논문 검토실
+# 신현하 석사학위논문 심사 열람
 
 고려대학교 교육대학원 · 평생교육전공
 
 노인학습자의 문화예술교육 참여경험에 관한 사례연구 — 시니어 발레단의 가능한 자기 인식을 중심으로
 
-## 운영 구조
-
-GitHub Pages가 화면을 제공하고 Supabase가 원본 자료와 검토 메모를 저장합니다. GPT·ChatGPT·OpenAI API·Sites 서비스에 대한 런타임 의존성이 없습니다.
-
 - 사이트: https://master.lawinus.org
-- 소스: main 브랜치
-- 배포: gh-pages 브랜치, / (root)
-- 자료: 첨부 논문 PDF 44쪽, 발표 PDF 14쪽, 발표 PPTX 14장
-- 자료 저장소: master-review-documents
-- 데이터 구분: master-20261024-attached
-- 데이터베이스: master_review_private 전용 스키마, public.master_review_* API
+- 소스: `main` 브랜치 · 배포: `gh-pages` 브랜치 최상위(GitHub Pages, Custom domain `master.lawinus.org`)
+- 검색 제외(`noindex`, `robots.txt`)를 유지한다. 링크를 아는 사람이 열람하는 사이트다.
 
-기존 paper 사이트와 Supabase 프로젝트는 공유하지만 테이블·저장소·메모 API를 분리했습니다. 비공개 메모는 브라우저의 익명 로그인에 연결되며, 공유 메모만 다른 방문자에게 보입니다.
+## 2026-12-12 전면 교체
 
-## 개발 및 배포
+박사학위논문 심사 열람 사이트(https://paper.lawinus.org, 저장소 `law-test/lawinus-paper-review`)의 2026-11-28 판(`e7cbeebb227a7e309e41a5b4e17285d4757d2515`)과 같은 열람 앱, 같은 방식의 열람 서버로 바꾸었다.
 
-Node.js 22.13 이상에서 npm ci, npm run build를 실행합니다. 생성된 dist/의 **내용**을 gh-pages 브랜치 최상위에 게시합니다. GitHub Settings → Pages에서 Deploy from a branch → gh-pages → /(root), Custom domain master.lawinus.org를 지정합니다. 인증서가 발급되면 Enforce HTTPS를 켭니다.
+- 상단: 로고, 학위·저자·제목, 「전체보기」「포스트잇」「목차·검색」「참고문헌」, 인쇄 쪽 이동
+- 왼쪽: 논문 쪽 그림을 이어 보기, 글자 선택·복사, 확대, 손 도구, 메뉴 접기
+- 오른쪽: 참고문헌·원전 창(이 쪽의 인용자료 선택, 자료 목록, 원전 쪽 이동, 구절 인식, 도구 숨기기)
+- 두 창의 너비·높이 조절, 「화면 높이에 맞춤」, 좁은 화면의 위아래 배치
+- 논문 쪽 그림·쪽 글자·목차·인용·검색·원전 쪽 그림은 열람 서버가 한 쪽씩 내려 준다. 원본 파일(PDF·HWP)과 파일 링크는 주지 않는다.
+- 포스트잇은 열람 서버에 브라우저별로 저장된다.
 
-public/config.json에는 브라우저 공개용 publishable 키만 있습니다. 관리자 키·서비스 역할 키는 넣지 않습니다. Supabase 스키마의 최초 설치 파일은 supabase/002_master_review.sql입니다. tests/fixtures/paper-baseline.sql은 기존 사이트 보존을 확인하는 테스트 전용이며 운영 서버에 실행하지 않습니다.
+paper와 다른 곳은 다음뿐이다.
 
-## 검증
+| 항목 | paper | master | 이유 |
+|---|---|---|---|
+| 심사 체크리스트·수정이력 추적 | 있음 | 없음 | 요청에 따라 제외 |
+| 어학사전 | 법학어학사전 | 없음 | 법학 문헌용 사전이라 이 논문에 맞는 내용이 없다 |
+| 조문·판례 창 | 있음 | 없음 | 이 논문은 각주 대신 본문 인용(저자·연도)을 쓰고 판례가 없다. 법령은 참고문헌 항목으로 열리고 원출처로 이어진다 |
+| 인용의 단위 | 각주 | 본문 인용 | 인용 표기를 누르면 그 문헌이 열리고, 옆 창에 인용이 든 본문 문장을 보여 준다 |
+| 본문 검색 | 띄어쓰기까지 견줌 | 띄어쓰기를 빼고 견줌 | 이 논문의 조판은 낱말 가운데에서 줄이 바뀐다 |
+| 로고 | 고대법대 | 고려대학교 교육대학원 | |
 
-npm run build 및 node --test tests/*.test.mjs로 타입·번들·목차·메모 접근 제어를 확인합니다. 실제 운영 메모 CRUD와 원본 5파일 해시 대조, 데스크톱·모바일 두 PDF 표시를 별도 확인했습니다. 첨부 문서 원문은 수정하지 않았습니다. 참고문헌 77개와 본문 인용 141곳을 연결하여 저자·연도 인용을 클릭하면 오른쪽에 확인된 원전 PDF를 표시하고, 원전 PDF가 없으면 논문의 참고문헌 지면을 표시합니다. 확인된 공식 자료 페이지가 있는 항목은 해당 링크도 제공합니다.
+옛 검토실(2026-10-24, 중간발표본 44쪽·메모·공동 수정·번역 보기)은 브랜치 `backup/before-paper-parity-20261212-main`, `backup/before-paper-parity-20261212-gh-pages`에 남아 있다. Supabase의 `master_review_private` 스키마(메모·수정 이력)와 공개 버킷 `master-review-documents`는 건드리지 않았다. 새 열람 앱은 그 둘을 쓰지 않는다.
 
-첫 화면은 논문 본문 첫 쪽(PDF 4쪽)과 첫 인용의 행정안전부 보도자료를 나란히 표시합니다. 저자·연도뿐 아니라 인용이 포함된 134개 문장 전체(355개 줄 영역)를 클릭할 수 있습니다. 문장에 여러 문헌이 있으면 모두 선택할 수 있으며, 저자·연도를 직접 누르면 그 인용의 문헌만 표시합니다. 페이지를 넘는 문장도 연결합니다.
+## 열람 서버
 
-자료 목록에서는 참고문헌 77개를 검색하고 열 수 있습니다. 현재 64개 참고문헌에 63개 원전 PDF가 연결되어 있습니다. 행정안전부 2024년 12월 24일 보도자료 3쪽은 사용자 첨부본과 기존 수납본의 SHA-256 일치를 확인해 연결했습니다.
+Supabase 프로젝트 `cefaekvclooytgjkcqum`(paper·ysg 열람 서버와 같은 프로젝트)에 새 이름으로 두었다. paper(`examiner-*`)·ysg(`ysg-*`)의 것은 바꾸지 않았다.
 
-134개 문장의 인용 취지는 논문 본문에서 해당 문헌을 사용하는 맥락을 정리한 정적 해설입니다. 문헌별 역할이 구별되는 8문장에는 선택 문헌에 따른 설명 22개를 제공하고, 재인용 6곳은 출처 관계를 명시했습니다. 원전 전체를 새로 검증했다는 의미는 아닙니다. 자료 목록에서 각 문헌의 인용 취지를 읽고 해당 본문으로 돌아갈 수 있으며, 본문 인용 위치 141곳을 문장·저자·자료명으로 검색할 수 있습니다.
+| 종류 | 이름 | 하는 일 |
+|---|---|---|
+| 함수 | `master-visit` | 브라우저마다 열람 연결(12시간)을 만든다. 같은 주소에서 1분에 30번까지 |
+| 함수 | `master-page` | 목차·인용·쪽 글자·검색 결과(JSON)와 논문 쪽·원전 쪽 그림(WebP)을 한 쪽씩 내려 준다. 연결마다 1분에 1200번, 주소마다 1분에 2400번까지 |
+| 함수 | `master-notes` | 포스트잇을 읽고 쓴다(브라우저별·판본별·쪽별, 6000자까지) |
+| 함수 | `master-reader-import` | 자료를 올릴 때만 여는 임시 문. 평소에는 닫혀 있다(410) |
+| 저장소 | `master-reader-media` | 비공개. `image/webp`, `application/json`만 받는다 |
+| 표 | `master_reader_private.editions` | 판본과 쪽수 |
+| 표 | `master_reader_private.sessions`, `budgets`, `page_notes` | 열람 연결, 요청 수, 포스트잇 |
+| DB 함수 | `public.master_reader_visit`, `master_reader_authorize`, `master_reader_notes` | 위 함수들이 `service_role`로만 부른다 |
 
-PDF가 없는 문헌의 확인된 HTTPS 자료 페이지는 오른쪽 창 안에서 열립니다. 외부 사이트가 프레임 표시를 허용하지 않을 때는 새 창 링크를 이용할 수 있습니다. 원전 PDF에는 쪽·위치 메모와 저장된 메모 핀을 제공하며, 발췌 4종은 검증된 대응표에 따라 발췌본 쪽과 원본 PDF 쪽을 함께 표시합니다.
+세 함수는 출처가 `https://master.lawinus.org`인 요청만 받는다. 판본 이름(`master-20261210`)과 쪽수(148)는 함수 소스와 `editions` 표에 적혀 있으므로 판본을 바꾸면 둘 다 고친다. 함수와 마이그레이션의 소스는 이 저장소에 두지 않았다(paper 저장소와 같은 관례).
+
+저장소 안의 배치:
+
+```
+master-20261210/pages/N.webp                      논문 N번째 면(가로 1320픽셀)
+master-20261210/metadata/pages/N.json             그 면의 글자 조각과 위치
+master-20261210/metadata/catalog.json             제목·저자·쪽수·목차·자료 목록
+master-20261210/metadata/citations.json           본문 인용(쪽, 인용 표기, 인용이 든 문장, 가리키는 문헌)
+master-20261210/metadata/search.json              본문 검색용 쪽별 글
+master-20261210/references/manifests/rNNN.json    원전의 쪽 목록과 쪽 크기
+master-20261210/references/pages/rNNN/P.webp      원전 P쪽(가로 1400픽셀)
+```
+
+## 이 저장소에 있는 것과 없는 것
+
+논문 PDF·HWP, 원전 PDF, 그리고 서버에 올리는 자료(`.dataset/`)는 저장소에 넣지 않는다(`.gitignore`). 저장소에는 열람 앱과, 앱에 묶이는 위치 자료만 있다.
+
+| 위치 | 내용 |
+|---|---|
+| `src/data/edition-meta.json` | 현재 판본(이름, 쪽수, 논문 PDF의 SHA-256, 표시 이름) |
+| `src/data/thesis-folios.json` | 면 ↔ 인쇄 쪽(표지·제출지·인준지, 로마 숫자, 아라비아 숫자) |
+| `src/data/section-link-data.json` | 목차·표 목차의 줄에서 본문 표제로 가는 링크 |
+| `src/data/citation-source-spans.json` | 쪽 위에서 누를 수 있는 인용 표기의 위치 |
+| `src/data/bibliography-spans.json` | 참고문헌 목록에서 누를 수 있는 항목의 위치 |
+| `src/data/line-separators.json` | 글자 조각을 복사할 때의 이음(붙임·띄움·줄바꿈) |
+| `src/data/printed-page-data.json` | 원전의 인쇄 쪽 대응(확인해 둔 편저 수록 장만) |
+| `src/data/references.json` | 참고문헌 항목과 원전 연결 여부 |
+| `reports/dataset-<판본>.json` | 생성 기록(목차와 본문 표제가 다른 곳, 원전이 없는 문헌, 본문에 인용되지 않은 문헌 등) |
+| `reports/sources-<판본>.json` | 원전 쪽 그림을 만든 표(문헌, PDF 이름과 해시, 그린 쪽) |
+| `scripts/legacy/` | 옛 검토실(10/24)의 참고문헌·원전 대응표 |
+| `scripts/sources-added.json` | 그 뒤에 확보한 원전의 대응표(첫 저자·연도·제목, PDF 해시, 쪽 크기) |
+
+쪽 그림과 글자층은 한글에서 출력한 논문 PDF에서 뽑은 것이며 원문 글자를 고치지 않았다.
+
+### 판본을 바꿀 때
+
+```
+pip install pymupdf pillow
+python3 -I scripts/build_dataset.py --pdf <논문.pdf> --edition master-YYYYMMDD --app . --label "<표시 이름>"
+python3 -I scripts/render_sources.py --edition master-YYYYMMDD --app . --pdf-dir <원전 PDF 폴더>
+npm ci && npm test
+```
+
+그다음 열람 서버를 새 판본에 맞춘다: `editions` 표에 판본과 쪽수를 더하고, 세 함수의 `edition`·`pageLimit`을 고쳐 다시 배포하고, `master-reader-import`를 잠깐 열어 `python3 -I scripts/upload_dataset.py --edition master-YYYYMMDD --app . --token-file <토큰 파일>`로 `.dataset/`을 올린 뒤 다시 닫는다. 마지막으로 `npm run build`의 `dist/`를 `gh-pages` 브랜치 최상위에 올린다. 판본 이름과 쪽수는 빌드할 때 `index.html`에 들어간다.
+
+원전 PDF의 파일 이름은 `<대응표의 id>.pdf`다(`reports/sources-<판본>.json`의 `asset`). 옛 것은 공개 버킷 `master-review-documents/master-20261024-attached/assets/`에 그 이름으로 있다.
+
+생성기가 하는 일: 면마다 글자 조각과 위치 추출 → 인쇄 쪽 판독 → 목차·표 목차의 줄을 본문 표제에 연결 → 참고문헌 항목 나누기 → 본문에서 「(저자, 연도)」「저자(연도)」「법 이름」 찾기 → 대응표로 문헌과 원전 잇기. 연도가 든 괄호 가운데 어느 문헌에도 맞지 않는 것, 본문에 한 번도 인용되지 않은 문헌은 `reports/`에 남긴다. 인용 찾기는 표기 대조이며 인용 내용이 원전과 맞는지를 검증한 것이 아니다.
+
+## 원전
+
+참고문헌 78건 가운데 50건은 원전을 쪽 그림으로 볼 수 있다(옛 검토실의 45건 + 2026-12-12에 더한 5건). 나머지 28건(법령 9건 포함)은 서지와 인용 문장, 원출처 링크(있을 때)만 보인다. 목록은 `reports/dataset-<판본>.json`의 `sources.withoutPdf`에 있다. 원전을 더 확보하면 `scripts/sources-added.json`에 항목을 더하고 위 절차를 다시 밟는다.
+
+편저 수록 장 세 건(2024 평생교육백서의 두 장, Creech·Enright 편저의 한 장)은 수록 범위만 싣고 인쇄 쪽번호로 이동할 수 있다. 그 밖의 원전은 PDF 쪽번호로 이동한다.
+
+## 개발·검증
+
+Node.js 22.13 이상. `npm ci`, `npm run build`(타입 검사 + 번들), `npm test`(자료 정합성. `.dataset/`이 없으면 서버 자료 묶음은 건너뛴다).
+
+`node scripts/look.mjs dist <그림 폴더> [폭] [높이]`는 빌드한 사이트를 헤드리스 크롬으로 열어 첫 화면, 인용 누르기, 원전 쪽 넘기기, 목차·검색, 인쇄 쪽 이동, 목차 링크, 참고문헌 항목, 자료 목록, 전체보기·포스트잇(서버 저장 확인)·메뉴 접기를 차례로 해 보고 화면을 찍는다(Playwright 필요). `BACKEND=live`면 실제 열람 서버에, 기본값 `BACKEND=local`이면 `.dataset/`의 파일로 흉내 낸 서버에 요청한다. `node scripts/overlay.mjs dist <그림 폴더> <인쇄 쪽…>`은 글자층과 링크가 쪽 그림 위에 맞게 놓였는지 겹쳐 찍는다.
+
+`public/ocr/`(구절 인식: Tesseract.js와 한국어·영어 모델, Apache-2.0)는 사이트가 직접 제공한다. 실행 중에 부르는 바깥 주소는 열람 서버 하나다.
 
 ## 교육대학원 로고 출처
 
-사용자의 요청에 따라 고려대학교 교육대학원 공식 홈페이지 헤더의 로고 원본을 사용합니다. 2026-10-23에 공식 HTML과 CSS에서 경로를 확인했으며, SVG 원본을 변경 없이 저장했습니다.
+고려대학교 교육대학원 공식 홈페이지 머리글의 로고 원본을 변경 없이 쓴다(2026-10-23 확인).
 
 - 공식 홈페이지: https://edugrad.korea.ac.kr/edugrad/index.do
-- 헤더 CSS: https://edugrad.korea.ac.kr/_res/edugrad/_css/layout.css (`#wrap .head_inner h1`의 배경 이미지)
 - 원본 SVG: https://edugrad.korea.ac.kr/_res/edugrad/etc/logo_edugrad.svg
-- 저장 위치: `public/brand/korea-education-graduate-logo.svg`
-- 원본 크기: 287.277 × 71.212 (SVG viewBox)
+- 저장 위치: `public/brand/korea-education-graduate-logo.svg` (287.277 × 71.212)
 - SHA-256: `0dbc2e3c3af92cf2250726027d36fe7b671bd46489166c0ca2ee99aca3e0a908`
-
-PC와 모바일에서 원본 종횡비로 표시하고 별도의 평생교육전공 표기를 유지합니다. 로고 링크는 공식 홈페이지를 새 창으로 엽니다.
-
-## 2026-10-24 추가 원전 검토
-
-참고문헌 77항목의 확인 범위를 인용 단위 전문 확인 74항목, 공개 본문 전 장 확인 1항목, 부분 확인 2항목으로 구분합니다. Baltes와 Baltes(1990)는 인용된 장 1–34쪽을, Johnson 외(2020)는 출판사 전문·표·그림·보충자료를 추가로 읽었습니다. Dewey(1980/1934)는 공개 전사본의 서문과 14개 장을 모두 읽고 보유 스캔의 5개 장과 대조했으나, 1980년 판본 전체의 지면·삽화·색인 확인은 완료하지 않았습니다. Jarvis(2009)와 Kolb(1984)는 확보한 부분 자료의 범위를 유지합니다. Jarvis(2006)의 전권 스캔을 2009년 책으로 대체하지 않습니다.
-
-수정지시서 v003의 검토 결과에 따라 기존 32개 문단 수정안 중 Johnson 결과와 Baltes 학습 가능성의 설명을 보완했습니다. Johnson은 결과·표2에서, Baltes는 확인된 근거 지면에서 열립니다. 공개 HTML 전문과 PDF 지면 독해를 구별하며, Dewey에는 ‘본문 전 장 독해 확인 · 판본 대조 미완료’를 표시합니다. 원본 논문 PDF는 보존하고 수정문은 검토 제안으로 제공합니다.
-
-
-## 2026-10-24 paper UI/UX 동기화
-
-paper 소스 `de1e2cad6d4fe105f1df498589cb9499fa501b7d`를 기준으로 탐색·논문·원전·상세정보 배치, 같은 폭, 경계 조절, 메뉴 접기와 보기 설정, 모바일 네 화면, 글자 크기와 PDF 빠른 도구를 이식했습니다. 공식 교육대학원 로고와 본문 인용 방식은 유지합니다. 논문·원전 PDF는 연속 스크롤과 읽던 위치 복원을 지원합니다.
-
-원본 PDF와 본문 읽기를 전환할 수 있습니다. 44쪽의 351개 블록(정제 본문 139문단)을 원본 PDF 문자층과 대조하고 기존 32개 수정 제안에 연결했습니다. 본문 인용 문장을 누르면 원전이 열리고 문단을 선택하면 Before·After·상세이유 편집창이 열립니다. 수정 제안의 우선순위는 임의로 추가하지 않습니다.
-
-공통 수정은 `master_review_private.edit_catalog/edit_heads/edit_revisions`와 `master_review_shared_*` 전용 API에 저장하며, 본문 읽기에 반영됩니다. 원본 PDF는 변경하지 않습니다. 원문·기존 이력은 변경/삭제할 수 없고 복원도 새 이력으로 남깁니다. 다른 방문자의 선행 저장은 충돌로 처리하고, 입력 중인 초안은 이 브라우저에서 복구할 수 있습니다. paper API를 호출하지 않습니다.
-
-설치 순서는 `supabase/migrations/20261024020723_master_shared_editing.sql`, `supabase/master-shared-catalog.sql`입니다. 두 파일은 운영 프로젝트에 적용했습니다. 공개 읽기와 익명 로그인 방문자의 공동 편집을 지원하며, 비로그인 API 키만으로 쓰기와 원문 등록은 불가능합니다. 내부 테이블은 REST로 직접 접근할 수 없습니다.
-
-142개 자동 검증과 타입·배포 빌드, 데스크톱 1440×900·모바일 390×844·가로 844×390 화면 점검을 수행했습니다. 운영 DB 저장·이력 조회·원문 복원은 롤백하는 검증으로 확인해 시험 수정 이력을 남기지 않았습니다.
-
-## 외국어 자료 전체 번역과 보기 기능
-
-확보한 외국어 자료는 `public/translations/catalog.json`과 원문 SHA별 `pages.json`에서 읽습니다. 기존 PDF 26종과 추가 확보 원문 13개 파일·텍스트 단위를 제공하며, 원문·번역·병기 모드를 지원합니다. PDF는 원래 파일의 같은 쪽끼리 연결하고, PDF가 없는 자료는 인쇄 쪽 전사·장·웹 문서 단위로 구분합니다. 웹 텍스트에 임의의 PDF 쪽수를 부여하지 않습니다. 추가 원문은 해당 문헌의 ‘추가 확보 원문·전체 번역’ 버튼에서 열립니다.
-
-번역은 로컬 NLLB-200 distilled 600M 모델로 생성한 열람용 기계번역입니다. 확인한 일부 문장은 수작업으로 교정했지만 전체 수작업 교열본은 아닙니다. 스캔 OCR과 기계번역 오류가 있을 수 있어 원문 대조가 필요합니다. Meta AI/NLLB 모델과 CC BY-NC 4.0 출처를 번역 화면 및 `public/translations/NOTICE.txt`에 표시합니다. GPT·외부 번역 API·개인 인증정보는 런타임에 필요하지 않습니다.
-
-Jarvis(2009)와 Kolb는 확보한 발췌본 전체의 번역이며 전권 번역으로 표시하지 않습니다. Dewey 혼합 독본은 해당 저자의 7–9쪽만 연결하고, 별도의 서문·14장 텍스트와 118쪽 발췌 스캔을 제공합니다. 원문이 확보되지 않은 OECD 및 UN 두 항목은 원문 링크를 유지합니다. 원본 학술자료·논문·인용 연결·검토 내용은 보존합니다.
-
-논문·원전·발표자료 PDF에 ‘쪽 맞춤’, ‘폭 맞춤’, 직접 배율을 제공합니다. 창 경계를 움직이면 선택한 맞춤 방식에 따라 다시 계산하며 문서별 선택을 저장합니다. 본문 텍스트 보기에는 별도 글자 배율을 사용합니다. 상하·좌우 경계는 끝까지 이동하여 반대 창을 접을 수 있고, 방향키와 Home/End·Enter·두 번 누르기로 조절·복원합니다. 접힌 메뉴와 외국어 표시 모드는 겹치지 않습니다.
-
-## 교수 발표용 수정 권고 숨김
-
-`src/presentation-mode.ts`의 `REVIEW_RECOMMENDATIONS_ENABLED=false`를 유지합니다. 본문의 수정 권고 표시·문단 수정 클릭·수정안 메뉴·관련 검토 제안을 숨깁니다. 인용 문장의 참고문헌 연결과 인용 취지는 유지합니다. 기존 권고·수정 이력·공통 수정 데이터는 삭제하지 않습니다. 추후 복원 요청 시 상수를 true로 바꾸어 빌드·게시하면 됩니다. 브라우저에서 실수로 복원되는 전환 버튼은 두지 않습니다.

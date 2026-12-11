@@ -1,0 +1,285 @@
+{
+ "folios": {
+  "unnumbered": [
+   {
+    "page": 1,
+    "label": "표지",
+    "kind": "unnumbered"
+   },
+   {
+    "page": 2,
+    "label": "제출지",
+    "kind": "unnumbered"
+   },
+   {
+    "page": 3,
+    "label": "인준지",
+    "kind": "unnumbered"
+   }
+  ],
+  "roman": [
+   "i",
+   "viii"
+  ],
+  "printed": [
+   "137"
+  ]
+ },
+ "tocSheets": [
+  8,
+  9,
+  10,
+  11
+ ],
+ "toc": {
+  "entries": 57,
+  "links": 61,
+  "issues": [
+   {
+    "sheet": 10,
+    "text": "[1. 면담 질문지]",
+    "why": "138면의 표제는 「[1. 설문지]」로 목차와 문구가 다르다(번호로 연결)"
+   }
+  ]
+ },
+ "references": {
+  "sheets": [
+   131,
+   137
+  ],
+  "count": 78,
+  "withoutYear": [
+   "일본. 高齢者虐待の防止、高齢者の養護者に対する支援等に関する法律. 平成17年法律第124号. 제2조 제1항. ht"
+  ]
+ },
+ "sources": {
+  "withPdf": 50,
+  "withoutPdf": [
+   {
+    "id": "r002",
+    "entry": "국립국어원(n.d.). 노인¹(老人). 표준국어대사전. https://stdict.korean.go.kr/search/searchView.do?word_no=68256&searchKeywordTo=",
+    "old": null
+   },
+   {
+    "id": "r006",
+    "entry": "김은경(2024). 학습에서의 자기주도성 측정도구 개발 혼합연구: 성인학습자를 중심으로. 박사학위논문, 고려대학교 대학원.",
+    "old": null
+   },
+   {
+    "id": "r007",
+    "entry": "김제영, 박지수, 손진곤(2020). 실버세대를 위한 동영상 영어사전의 개발 및 평가. 정보처리학회논문지: 소프트웨어 및 데이터 공학, 9(11), 345–350.",
+    "old": null
+   },
+   {
+    "id": "r011",
+    "entry": "민경훈(2013). 우리나라 문화예술교육의 현황과 외국의 사례 고찰을 통한 역량 제고. 예술교육연구, 11(2), 13-34.",
+    "old": "ref-011"
+   },
+   {
+    "id": "r014",
+    "entry": "박수아(2015. 9. 14.). 시대적 요구를 담은 문화예술교육 정책. 아르떼365. https://arte365.kr/?p=45440",
+    "old": "ref-013"
+   },
+   {
+    "id": "r018",
+    "entry": "서윤희(2023). 문화기술지 방법을 통한 아마추어 발레 무용수의 삶에 관한 연구. 석사학위논문, 한국체육대학교 사회체육대학원.",
+    "old": null
+   },
+   {
+    "id": "r019",
+    "entry": "엄소라(2021). 노인의 문화예술교육을 통한 문화예술 참여 활성화 방안 질적 연구: 강원도 원주시 ‘6090청춘합창단’ 사례를 중심으로. 석사학위논문, 중앙대학교 예술대학원.",
+    "old": null
+   },
+   {
+    "id": "r024",
+    "entry": "이기태(2024. 4. 23.). 몸과 마음 행복해요 ‘시니어발레단’. KTV 국민방송, 국민리포트. https://m.ktv.go.kr/content/view?content_id=699939",
+    "old": null
+   },
+   {
+    "id": "r025",
+    "entry": "이상욱(2023). 실버세대를 위한 아코디언 교육에 관한 연구. 석사학위논문, 수도국제대학원대학교.",
+    "old": null
+   },
+   {
+    "id": "r034",
+    "entry": "한현희(2017). 경남지역 베이비부머와 실버세대의 평생교육 참여 실태 및 요구 비교 연구. 석사학위논문, 창원대학교 대학원.",
+    "old": null
+   },
+   {
+    "id": "r039",
+    "entry": "Baltes, P. B., & Baltes, M. M. (1990). Psychological perspectives on successful aging: The model of selective ",
+    "old": "ref-039"
+   },
+   {
+    "id": "r040",
+    "entry": "Boland, K. (2025, October 10). Finding artistry in group work large and small. Pointe. https://pointemagazine.",
+    "old": null
+   },
+   {
+    "id": "r041",
+    "entry": "Carstensen, L. L. (2021). Socioemotional selectivity theory: The role of perceived endings in human motivation",
+    "old": null
+   },
+   {
+    "id": "r050",
+    "entry": "Johnson, J. K., Stewart, A. L., Acree, M., Nápoles, A. M., Flatt, J. D., Max, W. B., & Gregorich, S. E. (2020)",
+    "old": "ref-054"
+   },
+   {
+    "id": "r056",
+    "entry": "OECD. (n.d.). Elderly population. https://www.oecd.org/en/data/indicators/elderly-population.html",
+    "old": "ref-060"
+   },
+   {
+    "id": "r057",
+    "entry": "Oyserman, D., & Horowitz, E. (2023). From possible selves and future selves to current action: An integrated r",
+    "old": null
+   },
+   {
+    "id": "r061",
+    "entry": "Sandelowski, M. (1995). Sample size in qualitative research. Research in Nursing & Health, 18(2), 179–183.",
+    "old": null
+   },
+   {
+    "id": "r066",
+    "entry": "United Nations, Department of Economic and Social Affairs, Population Division. (2019). World population agein",
+    "old": "ref-070"
+   },
+   {
+    "id": "r068",
+    "entry": "World Medical Association. (2024). WMA Declaration of Helsinki – Ethical principles for medical research invol",
+    "old": null
+   },
+   {
+    "id": "r070",
+    "entry": "국민연금법. 법률 제22096호, 2026. 10. 20. 시행. 제61조 및 법률 제8541호(2007. 7. 23.) 부칙 제8조.",
+    "old": "ref-073"
+   },
+   {
+    "id": "r071",
+    "entry": "노인복지법 시행규칙. 보건복지부령 제1143호, 2025. 12. 29. 시행. 제24조 제1항 제1호.",
+    "old": "ref-074"
+   },
+   {
+    "id": "r072",
+    "entry": "노인복지법. 법률 제22020호, 2026. 10. 2. 시행. 제39조의9.",
+    "old": "ref-075"
+   },
+   {
+    "id": "r073",
+    "entry": "문화예술교육 지원법. 법률 제20494호, 2024. 10. 22. 시행. 제2조 제1호 및 제3조 제1항.",
+    "old": "ref-076"
+   },
+   {
+    "id": "r074",
+    "entry": "평생교육법. 법률 제21080호, 2026. 5. 12. 시행. 제2조 제1호.",
+    "old": "ref-077"
+   },
+   {
+    "id": "r075",
+    "entry": "미국. Older Americans Act of 1965, 42 U.S.C. § 3002(40). https://uscode.house.gov/us/usc/t42/s3002/",
+    "old": null
+   },
+   {
+    "id": "r076",
+    "entry": "일본. 高齢者虐待の防止、高齢者の養護者に対する支援等に関する法律. 平成17年法律第124号. 제2조 제1항. https://laws.e-gov.go.jp/law/417AC1000000124",
+    "old": null
+   },
+   {
+    "id": "r077",
+    "entry": "대만. 老人福利法. 1980. 1. 26. 제정. 제3조. https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL002543?date=1980012",
+    "old": null
+   },
+   {
+    "id": "r078",
+    "entry": "대만. 老人福利法. 1997. 6. 18. 개정. 제2조. https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL002543?date=1997061",
+    "old": null
+   }
+  ]
+ },
+ "citations": {
+  "notes": 122,
+  "works": 136,
+  "byKind": {
+   "parenthetical": 71,
+   "narrative": 42,
+   "legislation": 9
+  },
+  "unmatchedYearParentheses": [],
+  "referencesNeverCited": [
+   {
+    "id": "r002",
+    "entry": "국립국어원(n.d.). 노인¹(老人). 표준국어대사전. https://stdict.korean.go.kr/search/searchView.do?word_no=68"
+   },
+   {
+    "id": "r011",
+    "entry": "민경훈(2013). 우리나라 문화예술교육의 현황과 외국의 사례 고찰을 통한 역량 제고. 예술교육연구, 11(2), 13-34."
+   },
+   {
+    "id": "r014",
+    "entry": "박수아(2015. 9. 14.). 시대적 요구를 담은 문화예술교육 정책. 아르떼365. https://arte365.kr/?p=45440"
+   },
+   {
+    "id": "r017",
+    "entry": "변애경, 윤창국(2017). 생애사적 접근을 통해 본 여성 노인학습자의 평생학습참여에 나타난 경험학습의 의미 탐색. 평생학습사회, 13(3), 1–32."
+   },
+   {
+    "id": "r028",
+    "entry": "조미영, 권일남(2011). 경험학습 모형에 따른 청소년활동의 경로분석. 한국청소년연구, 22(4), 91-114."
+   },
+   {
+    "id": "r029",
+    "entry": "조순옥(2025). 인문교양교육·문화예술교육. 교육부, 국가평생교육진흥원(편), 2024 평생교육백서 (pp. 390-399). 국가평생교육진흥원."
+   },
+   {
+    "id": "r036",
+    "entry": "허가영(2014). 평생교육으로서 성인발레 교육의 새로운 흐름과 전망. 대한무용학회논문집, 72(6), 237–257."
+   },
+   {
+    "id": "r039",
+    "entry": "Baltes, P. B., & Baltes, M. M. (1990). Psychological perspectives on successful aging: The"
+   },
+   {
+    "id": "r046",
+    "entry": "Eisner, E. W. (2004). What can education learn from the arts about the practice of educati"
+   },
+   {
+    "id": "r053",
+    "entry": "Malterud, K., Siersma, V. D., & Guassora, A. D. (2016). Sample size in qualitative intervi"
+   },
+   {
+    "id": "r060",
+    "entry": "Salthouse, T. A. (1996). The processing-speed theory of adult age differences in cognition"
+   },
+   {
+    "id": "r061",
+    "entry": "Sandelowski, M. (1995). Sample size in qualitative research. Research in Nursing & Health,"
+   },
+   {
+    "id": "r063",
+    "entry": "Schlossberg, N. K. (1981). A model for analyzing human adaptation to transition. The Couns"
+   },
+   {
+    "id": "r064",
+    "entry": "Seidman, I. (2022). 질적 연구 방법으로서의 면담 (박혜준, 이승연 역; 5판). 학지사. (원서 출판 2019)"
+   },
+   {
+    "id": "r067",
+    "entry": "Wakeling, K., & Clark, J. (2015). Beyond health and well-being: Transformation, memory and"
+   },
+   {
+    "id": "r070",
+    "entry": "국민연금법. 법률 제22096호, 2026. 10. 20. 시행. 제61조 및 법률 제8541호(2007. 7. 23.) 부칙 제8조."
+   }
+  ]
+ },
+ "pdf": {
+  "sha256": "434d8f8a39b84e0b7c3a16e8910f2d999d3fd49afdf16bcc170c95e4070920d2",
+  "pages": 148,
+  "bodyFirstSheet": 12,
+  "size": [
+   515.0,
+   728.0
+  ]
+ }
+}

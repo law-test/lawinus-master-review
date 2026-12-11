@@ -1,0 +1,115 @@
+.reference-pages{position:relative;min-width:0}
+.reference-page-controls{position:sticky;z-index:3;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 0;background:#fff;border-bottom:1px solid #d9cdd1;box-shadow:0 2px 3px #00000008;font-size:13px}
+.reference-page-controls form{display:flex;align-items:center;gap:5px;min-width:0}
+.reference-page-controls label{display:flex;align-items:center;gap:4px}
+.reference-page-controls input{width:4.2em;min-width:0;text-align:center;padding:4px;border:1px solid #bfb6b9;border-radius:4px}
+.reference-page-controls button{padding:5px 8px;white-space:nowrap}
+.reference-page-guide,.reference-page-message{font-size:13px;line-height:1.55;color:#66555c}
+.reference-citation-pages{display:flex;align-items:center;gap:5px;flex:0 0 100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;font-size:13px}.reference-citation-pages>span{flex:none;color:#66555c}.reference-citation-pages button{flex:none}.reference-citation-pages button[aria-pressed=true]{background:#f4e9ed;border-color:#8a3850;color:#671f36}.reference-page-controls .reference-page-message{flex:0 0 100%;margin:0}.reference-page-message button{margin:0 0 0 4px}
+.reference-page-stack{min-width:0}
+.reference-page{margin:0 0 14px;scroll-margin-top:100px}
+.reference-page figcaption{padding:6px 2px;font-size:12px;color:#66555c}
+.reference-page .source-image{min-height:0;width:100%;background:#fff;box-shadow:0 0 0 1px #e4dedf;overflow:hidden}
+.reference-page .source-image img{position:absolute;inset:0;width:100%;height:100%}
+.reference-page-placeholder{position:absolute;inset:0;background:#faf9f8}
+@media(max-width:760px){.source-dialog.has-reference-pages>h2{position:static}.reference-page-controls{font-size:12px;gap:5px}.reference-page-controls button{padding:4px 6px}.reference-page-guide{font-size:12px}}
+
+/* The small bottom edge remains reachable with the title and page tools folded. */
+.reference-page-controls:not(.has-fold-control) :is(.reference-control-clip,.reference-control-body){display:contents}
+.reference-page-controls.has-fold-control{display:block;padding:0;border:0}
+.reference-control-body{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 0}
+.reference-chrome-bar{height:22px;display:flex;align-items:stretch;gap:6px;border-block:1px solid #dfd6d7;background:#fff}
+.reference-chrome-handle{flex:1;display:grid;place-items:center;min-width:32px;cursor:ns-resize;touch-action:none;user-select:none}
+.reference-chrome-handle span{width:34px;height:3px;border-radius:4px;background:#b4a0a6}
+.reference-page-controls .reference-chrome-toggle{padding:0 6px;border:0;background:white;color:#6a414c;font-size:12px;line-height:1}
+.reference-chrome-handle:focus-visible,.reference-chrome-toggle:focus-visible{outline:2px solid #84384e;outline-offset:-2px}
+.reference-pane[data-reference-chrome] .source-dialog{overflow-anchor:none}
+.reference-pane[data-reference-chrome=dragging]>.reference-toolbar{height:var(--ref-toolbar);min-height:0;padding-block:0;overflow:clip}
+.reference-pane[data-reference-chrome=dragging]>.source-dialog>h2{height:var(--ref-title);margin-block:0;padding-block:0;overflow:clip}
+.reference-pane[data-reference-chrome=dragging] .reference-control-clip{height:var(--ref-controls);overflow:clip}
+.reference-pane[data-reference-chrome=hidden]>.reference-toolbar,.reference-pane[data-reference-chrome=hidden]>.source-dialog>h2,.reference-pane[data-reference-chrome=hidden] .reference-control-clip{display:none}
+@media(max-width:760px){.reference-chrome-bar{height:26px}.reference-control-body{gap:5px;padding:4px 0}}
+
+@media (max-width: 760px) {
+  .reference-pane > .reference-toolbar,
+  .reference-pane > .note-list {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 4px 8px;
+  }
+  .reference-pane > .reference-toolbar:has(> .prt-hand-toggle),
+  .reference-pane > .reference-toolbar:has(.ocr-toggle:not([hidden])) {
+    flex-wrap: nowrap;
+    min-height: 36px;
+  }
+  .reference-pane > .reference-toolbar > *,
+  .reference-pane > .reference-toolbar > div > *,
+  .reference-pane > .note-list > button {
+    flex: none;
+    white-space: nowrap;
+  }
+  .reference-pane > .reference-toolbar:has(> .prt-hand-toggle) > div {
+    flex-wrap: nowrap;
+    max-width: none;
+  }
+  .reference-pane .reference-control-body { gap: 3px; }
+  .reference-pane .reference-control-body button { padding-inline: 4px; }
+  .reference-pane .reference-control-body form,
+  .reference-pane .reference-control-body label { gap: 3px; }
+}
+
+@media (max-width: 480px) {
+  .reference-page-controls.has-fold-control .reference-control-body:has(> .reference-citation-pages) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+  }
+  .reference-page-controls.has-fold-control .reference-control-body > .reference-citation-pages {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  .reference-page-controls.has-fold-control .reference-page-message {
+    grid-column: 1 / -1;
+  }
+  .examiner-app .examiner-header nav,
+  .examiner-app .page-controls {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .examiner-header nav .prt-tool-row { flex-wrap: nowrap; }
+  .examiner-header nav > :not(.prt-grip),
+  .examiner-app .page-controls > * {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .reference-pane:has(> .note-list):has(> .source-dialog .reference-pages) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .reference-pane:has(> .note-list):has(> .source-dialog .reference-pages) > .reference-toolbar {
+    grid-area: 1 / 1;
+  }
+  .reference-pane:has(> .source-dialog .reference-pages) > .note-list {
+    grid-area: 1 / 2;
+    min-width: 0;
+    border: 0;
+    border-left: 1px solid #e2dddf;
+    border-bottom: 1px solid #dad4d4;
+  }
+  .reference-pane:has(> .note-list) > .source-dialog:has(.reference-pages) {
+    grid-area: 2 / 1 / 3 / -1;
+    padding-block: 3px;
+  }
+  .reference-pane[data-reference-chrome=hidden]:has(> .source-dialog .reference-pages) > .note-list {
+    display: none;
+  }
+}
