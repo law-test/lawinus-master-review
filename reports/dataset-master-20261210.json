@@ -53,21 +53,11 @@
   ]
  },
  "sources": {
-  "withPdf": 50,
+  "withPdf": 64,
   "withoutPdf": [
    {
     "id": "r002",
     "entry": "국립국어원(n.d.). 노인¹(老人). 표준국어대사전. https://stdict.korean.go.kr/search/searchView.do?word_no=68256&searchKeywordTo=",
-    "old": null
-   },
-   {
-    "id": "r006",
-    "entry": "김은경(2024). 학습에서의 자기주도성 측정도구 개발 혼합연구: 성인학습자를 중심으로. 박사학위논문, 고려대학교 대학원.",
-    "old": null
-   },
-   {
-    "id": "r007",
-    "entry": "김제영, 박지수, 손진곤(2020). 실버세대를 위한 동영상 영어사전의 개발 및 평가. 정보처리학회논문지: 소프트웨어 및 데이터 공학, 9(11), 345–350.",
     "old": null
    },
    {
@@ -81,73 +71,13 @@
     "old": "ref-013"
    },
    {
-    "id": "r018",
-    "entry": "서윤희(2023). 문화기술지 방법을 통한 아마추어 발레 무용수의 삶에 관한 연구. 석사학위논문, 한국체육대학교 사회체육대학원.",
-    "old": null
-   },
-   {
-    "id": "r019",
-    "entry": "엄소라(2021). 노인의 문화예술교육을 통한 문화예술 참여 활성화 방안 질적 연구: 강원도 원주시 ‘6090청춘합창단’ 사례를 중심으로. 석사학위논문, 중앙대학교 예술대학원.",
-    "old": null
-   },
-   {
-    "id": "r024",
-    "entry": "이기태(2024. 4. 23.). 몸과 마음 행복해요 ‘시니어발레단’. KTV 국민방송, 국민리포트. https://m.ktv.go.kr/content/view?content_id=699939",
-    "old": null
-   },
-   {
-    "id": "r025",
-    "entry": "이상욱(2023). 실버세대를 위한 아코디언 교육에 관한 연구. 석사학위논문, 수도국제대학원대학교.",
-    "old": null
-   },
-   {
-    "id": "r034",
-    "entry": "한현희(2017). 경남지역 베이비부머와 실버세대의 평생교육 참여 실태 및 요구 비교 연구. 석사학위논문, 창원대학교 대학원.",
-    "old": null
-   },
-   {
     "id": "r039",
     "entry": "Baltes, P. B., & Baltes, M. M. (1990). Psychological perspectives on successful aging: The model of selective ",
     "old": "ref-039"
    },
    {
-    "id": "r040",
-    "entry": "Boland, K. (2025, October 10). Finding artistry in group work large and small. Pointe. https://pointemagazine.",
-    "old": null
-   },
-   {
-    "id": "r041",
-    "entry": "Carstensen, L. L. (2021). Socioemotional selectivity theory: The role of perceived endings in human motivation",
-    "old": null
-   },
-   {
-    "id": "r050",
-    "entry": "Johnson, J. K., Stewart, A. L., Acree, M., Nápoles, A. M., Flatt, J. D., Max, W. B., & Gregorich, S. E. (2020)",
-    "old": "ref-054"
-   },
-   {
-    "id": "r056",
-    "entry": "OECD. (n.d.). Elderly population. https://www.oecd.org/en/data/indicators/elderly-population.html",
-    "old": "ref-060"
-   },
-   {
-    "id": "r057",
-    "entry": "Oyserman, D., & Horowitz, E. (2023). From possible selves and future selves to current action: An integrated r",
-    "old": null
-   },
-   {
     "id": "r061",
     "entry": "Sandelowski, M. (1995). Sample size in qualitative research. Research in Nursing & Health, 18(2), 179–183.",
-    "old": null
-   },
-   {
-    "id": "r066",
-    "entry": "United Nations, Department of Economic and Social Affairs, Population Division. (2019). World population agein",
-    "old": "ref-070"
-   },
-   {
-    "id": "r068",
-    "entry": "World Medical Association. (2024). WMA Declaration of Helsinki – Ethical principles for medical research invol",
     "old": null
    },
    {
