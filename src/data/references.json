@@ -227,7 +227,7 @@
   "kind": "reference",
   "url": "",
   "hasPdf": true,
-  "coverageLabel": "표지 및 원본 PDF 277–279쪽 (인쇄 262–264쪽) · 발췌본 · 근거 확인 인쇄 248쪽 추가",
+  "coverageLabel": "보유 발췌본 · 표지·속표지·인쇄 248, 262–264쪽",
   "page": 132
  },
  {
@@ -293,7 +293,7 @@
   "kind": "reference",
   "url": "",
   "hasPdf": true,
-  "coverageLabel": "보유 발췌본 · 표지·목차·인쇄55–57,111–115쪽 및 판권 · 근거 확인 인쇄 9쪽 추가",
+  "coverageLabel": "보유 발췌본 · 표지·차례·인쇄 9, 55–57, 111–115쪽 및 판권",
   "page": 133
  },
  {
@@ -337,7 +337,7 @@
   "kind": "reference",
   "url": "",
   "hasPdf": true,
-  "coverageLabel": "표지 및 원본 PDF 48–57, 130–132쪽 (인쇄 47–56, 129–131쪽) · 발췌본",
+  "coverageLabel": "보유 발췌본 · 표지·속표지·인쇄 41–42, 47–56, 129–131쪽",
   "page": 133
  },
  {
@@ -348,7 +348,7 @@
   "kind": "reference",
   "url": "",
   "hasPdf": true,
-  "coverageLabel": "보유 발췌본 · 표지·목차·인쇄75–76,223–225,235–239쪽 및 판권 · 근거 확인 인쇄 167, 189, 190, 195, 200, 202, 250, 251쪽 추가",
+  "coverageLabel": "보유 발췌본 · 표지·차례·인쇄 75–76, 167, 189–190, 195–200, 202, 223–225, 235–239, 250–251쪽 및 판권",
   "page": 133
  },
  {
@@ -557,7 +557,7 @@
   "kind": "reference",
   "url": "",
   "hasPdf": true,
-  "coverageLabel": "저자 공개 발췌 · 제2장 · PDF21쪽",
+  "coverageLabel": "저자 공개 발췌 · 제2장 · 속표지와 인쇄 20–38쪽",
   "page": 134
  },
  {
@@ -755,7 +755,7 @@
   "kind": "reference",
   "url": "",
   "hasPdf": true,
-  "coverageLabel": "보유 발췌본 · 기존 28쪽 + 인쇄 189–191쪽 보충",
+  "coverageLabel": "보유 발췌본 · 표지·판권·차례·인쇄 22, 38–45, 68–69, 73, 79–81, 99–102, 189–191, 206–208, 219–220쪽",
   "page": 136
  },
  {
@@ -776,8 +776,8 @@
   "year": "2025",
   "kind": "legislation",
   "url": "https://www.law.go.kr/법령/노인복지법시행규칙",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
   "page": 136
  },
  {
@@ -787,8 +787,8 @@
   "year": "2026",
   "kind": "legislation",
   "url": "https://www.law.go.kr/법령/노인복지법",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
   "page": 136
  },
  {
@@ -798,8 +798,8 @@
   "year": "2024",
   "kind": "legislation",
   "url": "https://www.law.go.kr/법령/문화예술교육지원법",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 2쪽 · 2026. 12. 12. 확인",
   "page": 136
  },
  {
@@ -809,8 +809,8 @@
   "year": "2026",
   "kind": "legislation",
   "url": "https://www.law.go.kr/법령/평생교육법",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
   "page": 136
  },
  {
@@ -820,8 +820,8 @@
   "year": "1965",
   "kind": "legislation",
   "url": "https://uscode.house.gov/us/usc/t42/s3002/",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
   "page": 136
  },
  {
@@ -831,8 +831,8 @@
   "year": "",
   "kind": "legislation",
   "url": "https://laws.e-gov.go.jp/law/417AC1000000124",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
   "page": 136
  },
  {
@@ -842,8 +842,8 @@
   "year": "1980",
   "kind": "legislation",
   "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL002543?date=19800126",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
   "page": 137
  },
  {
@@ -853,8 +853,8 @@
   "year": "1997",
   "kind": "legislation",
   "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL002543?date=19970618",
-  "hasPdf": false,
-  "coverageLabel": "",
+  "hasPdf": true,
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
   "page": 137
  }
 ]

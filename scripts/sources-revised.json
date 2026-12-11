@@ -1,0 +1,989 @@
+[
+ {
+  "id": "s-rev-a7e1d3998433f965027d",
+  "match": {
+   "entryPrefix": "유기웅, 정종원, 김영석, 김한별(2018)"
+  },
+  "replaces": "s-cite-ed07192804f05c2f3f1e",
+  "sha256": "a7e1d3998433f965027dae09720b23e0d6b0ef67e8df2f7b32aab6403b0b41cc",
+  "bytes": 3237594,
+  "pages": 6,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 419.76,
+    "height": 595.44
+   },
+   {
+    "page": 2,
+    "width": 419.76,
+    "height": 595.44
+   },
+   {
+    "page": 3,
+    "width": 419.76,
+    "height": 595.44
+   },
+   {
+    "page": 4,
+    "width": 419.76,
+    "height": 595.44
+   },
+   {
+    "page": 5,
+    "width": 419.76,
+    "height": 595.44
+   },
+   {
+    "page": 6,
+    "width": 419.76,
+    "height": 595.44
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "보유 발췌본 · 표지·속표지·인쇄 248, 262–264쪽",
+  "targetPage": 4,
+  "composition": [
+   "previous:1",
+   "previous:2",
+   "previous:6",
+   "previous:3",
+   "previous:4",
+   "previous:5"
+  ]
+ },
+ {
+  "id": "s-rev-81c392392651094e296c",
+  "match": {
+   "entryPrefix": "조대연(2021)"
+  },
+  "replaces": "s-cite-c8228b57ed02c4ed490b",
+  "sha256": "81c392392651094e296ccdcc6d8343eb8f5f49e47195ca0132ce65ec52f59fb9",
+  "bytes": 3261630,
+  "pages": 15,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 396.727,
+    "height": 617.203
+   },
+   {
+    "page": 2,
+    "width": 396.921,
+    "height": 617.008
+   },
+   {
+    "page": 3,
+    "width": 399.257,
+    "height": 618.759
+   },
+   {
+    "page": 4,
+    "width": 398.089,
+    "height": 617.786
+   },
+   {
+    "page": 5,
+    "width": 394.392,
+    "height": 615.451
+   },
+   {
+    "page": 6,
+    "width": 400.424,
+    "height": 619.538
+   },
+   {
+    "page": 7,
+    "width": 395.559,
+    "height": 616.424
+   },
+   {
+    "page": 8,
+    "width": 394.392,
+    "height": 615.451
+   },
+   {
+    "page": 9,
+    "width": 399.257,
+    "height": 618.759
+   },
+   {
+    "page": 10,
+    "width": 395.754,
+    "height": 616.23
+   },
+   {
+    "page": 11,
+    "width": 397.894,
+    "height": 617.981
+   },
+   {
+    "page": 12,
+    "width": 395.754,
+    "height": 616.23
+   },
+   {
+    "page": 13,
+    "width": 396.727,
+    "height": 617.203
+   },
+   {
+    "page": 14,
+    "width": 395.754,
+    "height": 616.23
+   },
+   {
+    "page": 15,
+    "width": 401.592,
+    "height": 620.316
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "보유 발췌본 · 표지·차례·인쇄 9, 55–57, 111–115쪽 및 판권",
+  "targetPage": 6,
+  "composition": [
+   "previous:1",
+   "previous:2",
+   "previous:3",
+   "previous:4",
+   "previous:5",
+   "previous:15",
+   "previous:6",
+   "previous:7",
+   "previous:8",
+   "previous:9",
+   "previous:10",
+   "previous:11",
+   "previous:12",
+   "previous:13",
+   "previous:14"
+  ]
+ },
+ {
+  "id": "s-rev-358abb2b020db80d72d8",
+  "match": {
+   "entryPrefix": "한수정, 민경훈, 임형택"
+  },
+  "replaces": "s-cite-c152def5369931c30825",
+  "sha256": "358abb2b020db80d72d8c10a3469e48538079e3f60b3c7d445d8117ebb299fbc",
+  "bytes": 8602394,
+  "pages": 17,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 524.05,
+    "height": 671.701
+   },
+   {
+    "page": 2,
+    "width": 496.474,
+    "height": 663.344
+   },
+   {
+    "page": 3,
+    "width": 500.286,
+    "height": 666.521
+   },
+   {
+    "page": 4,
+    "width": 500.497,
+    "height": 666.309
+   },
+   {
+    "page": 5,
+    "width": 501.556,
+    "height": 667.368
+   },
+   {
+    "page": 6,
+    "width": 497.956,
+    "height": 664.191
+   },
+   {
+    "page": 7,
+    "width": 497.744,
+    "height": 664.403
+   },
+   {
+    "page": 8,
+    "width": 496.474,
+    "height": 663.344
+   },
+   {
+    "page": 9,
+    "width": 499.015,
+    "height": 665.462
+   },
+   {
+    "page": 10,
+    "width": 497.956,
+    "height": 664.191
+   },
+   {
+    "page": 11,
+    "width": 500.286,
+    "height": 666.521
+   },
+   {
+    "page": 12,
+    "width": 499.227,
+    "height": 665.25
+   },
+   {
+    "page": 13,
+    "width": 500.286,
+    "height": 666.521
+   },
+   {
+    "page": 14,
+    "width": 499.227,
+    "height": 665.25
+   },
+   {
+    "page": 15,
+    "width": 496.474,
+    "height": 663.344
+   },
+   {
+    "page": 16,
+    "width": 496.474,
+    "height": 663.344
+   },
+   {
+    "page": 17,
+    "width": 499.015,
+    "height": 665.462
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "보유 발췌본 · 표지·속표지·인쇄 41–42, 47–56, 129–131쪽",
+  "targetPage": 3,
+  "composition": [
+   "previous:1",
+   "previous:2",
+   "hansj.pdf:42",
+   "hansj.pdf:43",
+   "previous:3",
+   "previous:4",
+   "previous:5",
+   "previous:6",
+   "previous:7",
+   "previous:8",
+   "previous:9",
+   "previous:10",
+   "previous:11",
+   "previous:12",
+   "previous:13",
+   "previous:14",
+   "previous:15"
+  ]
+ },
+ {
+  "id": "s-rev-4ba5575fcc6e06db3796",
+  "match": {
+   "entryPrefix": "한정란(2015)"
+  },
+  "replaces": "s-cite-d8180542c1663d765803",
+  "sha256": "4ba5575fcc6e06db379644d93018e44328280e1d9af27cba22f477c06f267327",
+  "bytes": 8184404,
+  "pages": 30,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 457.142,
+    "height": 645.062
+   },
+   {
+    "page": 2,
+    "width": 457.142,
+    "height": 645.062
+   },
+   {
+    "page": 3,
+    "width": 456.902,
+    "height": 645.302
+   },
+   {
+    "page": 4,
+    "width": 458.342,
+    "height": 646.022
+   },
+   {
+    "page": 5,
+    "width": 456.902,
+    "height": 645.302
+   },
+   {
+    "page": 6,
+    "width": 458.342,
+    "height": 646.022
+   },
+   {
+    "page": 7,
+    "width": 458.102,
+    "height": 646.262
+   },
+   {
+    "page": 8,
+    "width": 457.142,
+    "height": 645.062
+   },
+   {
+    "page": 9,
+    "width": 456.902,
+    "height": 645.302
+   },
+   {
+    "page": 10,
+    "width": 458.342,
+    "height": 646.022
+   },
+   {
+    "page": 11,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 12,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 13,
+    "width": 455.942,
+    "height": 644.102
+   },
+   {
+    "page": 14,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 15,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 16,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 17,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 18,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 19,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 20,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 21,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 22,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 23,
+    "width": 457.142,
+    "height": 645.062
+   },
+   {
+    "page": 24,
+    "width": 455.702,
+    "height": 644.342
+   },
+   {
+    "page": 25,
+    "width": 455.942,
+    "height": 644.102
+   },
+   {
+    "page": 26,
+    "width": 455.702,
+    "height": 644.342
+   },
+   {
+    "page": 27,
+    "width": 458.342,
+    "height": 646.022
+   },
+   {
+    "page": 28,
+    "width": 454.502,
+    "height": 643.382
+   },
+   {
+    "page": 29,
+    "width": 455.942,
+    "height": 644.102
+   },
+   {
+    "page": 30,
+    "width": 454.502,
+    "height": 643.382
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "보유 발췌본 · 표지·차례·인쇄 75–76, 167, 189–190, 195–200, 202, 223–225, 235–239, 250–251쪽 및 판권",
+  "targetPage": 8,
+  "composition": [
+   "previous:1",
+   "previous:2",
+   "previous:3",
+   "previous:4",
+   "previous:5",
+   "previous:6",
+   "previous:7",
+   "previous:8",
+   "previous:9",
+   "previous:19",
+   "previous:20",
+   "previous:21",
+   "previous:22",
+   "hanjr2015.pdf:197",
+   "hanjr2015.pdf:198",
+   "hanjr2015.pdf:199",
+   "hanjr2015.pdf:200",
+   "previous:23",
+   "previous:24",
+   "previous:10",
+   "previous:11",
+   "previous:12",
+   "previous:13",
+   "previous:14",
+   "previous:15",
+   "previous:16",
+   "previous:17",
+   "previous:25",
+   "previous:26",
+   "previous:18"
+  ]
+ },
+ {
+  "id": "s-rev-e8852ad75c3e5fb7e4ba",
+  "match": {
+   "entryPrefix": "Kolb, D. A. (1984)"
+  },
+  "replaces": "s-cite-f700c3358ee7da08691e",
+  "sha256": "e8852ad75c3e5fb7e4ba8251a212b1b88110e52cdffbd5b858e7e5f9a332d850",
+  "bytes": 2358946,
+  "pages": 20,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 2,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 3,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 4,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 5,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 6,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 7,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 8,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 9,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 10,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 11,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 12,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 13,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 14,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 15,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 16,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 17,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 18,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 19,
+    "width": 538.0,
+    "height": 718.0
+   },
+   {
+    "page": 20,
+    "width": 538.0,
+    "height": 718.0
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "저자 공개 발췌 · 제2장 · 속표지와 인쇄 20–38쪽",
+  "targetPage": 2,
+  "composition": [
+   "previous:1",
+   "previous:2",
+   "previous:3",
+   "previous:4",
+   "previous:5",
+   "previous:6",
+   "previous:7",
+   "previous:8",
+   "previous:9",
+   "previous:11",
+   "previous:12",
+   "previous:13",
+   "previous:14",
+   "previous:15",
+   "previous:16",
+   "previous:17",
+   "previous:18",
+   "previous:19",
+   "previous:20",
+   "previous:21"
+  ]
+ },
+ {
+  "id": "s-rev-77fff616c9c41eabc000",
+  "match": {
+   "entryPrefix": "Yin, R. K. (2021)"
+  },
+  "replaces": "s-cite-17baaab83eec981be767",
+  "sha256": "77fff616c9c41eabc0001119157197552a4b6f803bb52f96a827a4491fe3a7bb",
+  "bytes": 9096048,
+  "pages": 32,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 2,
+    "width": 439.232,
+    "height": 628.547
+   },
+   {
+    "page": 3,
+    "width": 438.032,
+    "height": 627.587
+   },
+   {
+    "page": 4,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 5,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 6,
+    "width": 439.232,
+    "height": 628.547
+   },
+   {
+    "page": 7,
+    "width": 440.672,
+    "height": 629.267
+   },
+   {
+    "page": 8,
+    "width": 440.432,
+    "height": 629.507
+   },
+   {
+    "page": 9,
+    "width": 438.272,
+    "height": 627.347
+   },
+   {
+    "page": 10,
+    "width": 438.032,
+    "height": 627.587
+   },
+   {
+    "page": 11,
+    "width": 439.472,
+    "height": 628.307
+   },
+   {
+    "page": 12,
+    "width": 439.232,
+    "height": 628.547
+   },
+   {
+    "page": 13,
+    "width": 438.272,
+    "height": 627.347
+   },
+   {
+    "page": 14,
+    "width": 440.432,
+    "height": 629.507
+   },
+   {
+    "page": 15,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 16,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 17,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 18,
+    "width": 438.032,
+    "height": 627.587
+   },
+   {
+    "page": 19,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 20,
+    "width": 439.472,
+    "height": 628.307
+   },
+   {
+    "page": 21,
+    "width": 439.232,
+    "height": 628.547
+   },
+   {
+    "page": 22,
+    "width": 436.832,
+    "height": 626.627
+   },
+   {
+    "page": 23,
+    "width": 438.032,
+    "height": 627.587
+   },
+   {
+    "page": 24,
+    "width": 439.472,
+    "height": 628.307
+   },
+   {
+    "page": 25,
+    "width": 439.232,
+    "height": 628.547
+   },
+   {
+    "page": 26,
+    "width": 438.272,
+    "height": 627.347
+   },
+   {
+    "page": 27,
+    "width": 440.432,
+    "height": 629.507
+   },
+   {
+    "page": 28,
+    "width": 440.672,
+    "height": 629.267
+   },
+   {
+    "page": 29,
+    "width": 440.432,
+    "height": 629.507
+   },
+   {
+    "page": 30,
+    "width": 440.672,
+    "height": 629.267
+   },
+   {
+    "page": 31,
+    "width": 440.432,
+    "height": 629.507
+   },
+   {
+    "page": 32,
+    "width": 440.432,
+    "height": 629.507
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "보유 발췌본 · 표지·판권·차례·인쇄 22, 38–45, 68–69, 73, 79–81, 99–102, 189–191, 206–208, 219–220쪽",
+  "targetPage": 10,
+  "composition": [
+   "previous:1",
+   "previous:2",
+   "previous:3",
+   "previous:4",
+   "yin.pdf:23",
+   "previous:5",
+   "previous:6",
+   "previous:7",
+   "previous:8",
+   "previous:9",
+   "previous:10",
+   "previous:11",
+   "previous:12",
+   "previous:13",
+   "previous:14",
+   "previous:15",
+   "previous:16",
+   "previous:17",
+   "previous:18",
+   "previous:19",
+   "previous:20",
+   "previous:21",
+   "previous:22",
+   "previous:29",
+   "previous:30",
+   "previous:31",
+   "previous:23",
+   "previous:24",
+   "previous:25",
+   "previous:26",
+   "previous:27",
+   "previous:28"
+  ]
+ },
+ {
+  "id": "s-law-32a9b5546b24760fe50f",
+  "match": {
+   "entryPrefix": "노인복지법. 법률 제22020호"
+  },
+  "law": "law-kr-noin-39-9",
+  "sha256": "32a9b5546b24760fe50fa883203fe65ebdffa95c52aa1e7502ec3ae6e4c2071e",
+  "bytes": 246637,
+  "pages": 1,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ },
+ {
+  "id": "s-law-0846031c1c43e6c35c80",
+  "match": {
+   "entryPrefix": "노인복지법 시행규칙. 보건복지부령 제1143호"
+  },
+  "law": "law-kr-noin-rule-24",
+  "sha256": "0846031c1c43e6c35c80f4a28e1cf6f5c837942dc3f48fb87c94aa0266f9a67e",
+  "bytes": 231765,
+  "pages": 1,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ },
+ {
+  "id": "s-law-9a4c64713577e49299da",
+  "match": {
+   "entryPrefix": "문화예술교육 지원법. 법률 제20494호"
+  },
+  "law": "law-kr-arts-edu-2-3",
+  "sha256": "9a4c64713577e49299da30afcd8047305468d4d4c90551bc8bbfa03bcb1331ba",
+  "bytes": 316195,
+  "pages": 2,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   },
+   {
+    "page": 2,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 2쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ },
+ {
+  "id": "s-law-6c41e6a6c5257770d925",
+  "match": {
+   "entryPrefix": "평생교육법. 법률 제21080호"
+  },
+  "law": "law-kr-lifelong-2",
+  "sha256": "6c41e6a6c5257770d92572b357eb3c722241d7d5457a3e0d470b6df60b140021",
+  "bytes": 305197,
+  "pages": 1,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ },
+ {
+  "id": "s-law-15244c1aaa935ee6ec8e",
+  "match": {
+   "entryPrefix": "미국. Older Americans Act of 1965"
+  },
+  "law": "law-us-oaa-3002-40",
+  "sha256": "15244c1aaa935ee6ec8e6193ab7576c36fa529f9da4a0a94ecbec63eb3db27af",
+  "bytes": 118068,
+  "pages": 1,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ },
+ {
+  "id": "s-law-09e2620d15c9fd12b3da",
+  "match": {
+   "entryPrefix": "일본. 高齢者虐待の防止"
+  },
+  "law": "law-jp-elder-abuse-2",
+  "sha256": "09e2620d15c9fd12b3da8b4148566cb8ffb9e7fe6fb52d9cd9801928ae8aaf44",
+  "bytes": 269407,
+  "pages": 1,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ },
+ {
+  "id": "s-law-6c899a11a97fac53607f",
+  "match": {
+   "entryPrefix": "대만. 老人福利法. 1980"
+  },
+  "law": "law-tw-elder-1980-3",
+  "sha256": "6c899a11a97fac53607f0577382f567c579ff16156d6348bc65f16fb9ca6817c",
+  "bytes": 313068,
+  "pages": 1,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ },
+ {
+  "id": "s-law-a6fca79cf93a23c75a43",
+  "match": {
+   "entryPrefix": "대만. 老人福利法. 1997"
+  },
+  "law": "law-tw-elder-1997-2",
+  "sha256": "a6fca79cf93a23c75a4383e8a4e03873aad6236fe31e9644b822311e8e7e1ebf",
+  "bytes": 281336,
+  "pages": 1,
+  "pageSizes": [
+   {
+    "page": 1,
+    "width": 594.96,
+    "height": 841.92
+   }
+  ],
+  "coverage": "excerpt",
+  "coverageLabel": "공식 법령정보 누리집의 조문을 옮겨 적은 확인면 · 1쪽 · 2026. 12. 12. 확인",
+  "targetPage": 1
+ }
+]

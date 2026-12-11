@@ -116,3 +116,40 @@ test('서버에 올리는 자료: 쪽·목차·인용·원전', {skip: !dataset 
     if (rendered) for (const p of manifest.pages) assert.ok(existsSync(at(root + 'references/pages/' + source.id + '/' + p.page + '.webp')), source.id + ' ' + p.page + '쪽 그림');
   }
 });
+
+test('인용면: 인용마다 정해 둔 근거 쪽이 원전 쪽 그림 안에 있다', {skip: !dataset && '.dataset 폴더가 없다(자료를 만든 곳에서만 검사한다)'}, () => {
+  const printed = json('src/data/printed-page-data.json');
+  const catalog = json(root + 'metadata/catalog.json');
+  const notes = json(root + 'metadata/citations.json').notes;
+  const pagesOf = new Map();
+  for (const source of catalog.sources) if (source.pageCount) pagesOf.set(source.id, new Set(json(root + 'references/manifests/' + source.id + '.json').pages.map(p => p.page)));
+  // 인쇄 쪽 표는 실제로 있는 쪽에만 붙는다.
+  for (const [id, ranges] of Object.entries(printed.ranges)) for (const [a, b, first] of ranges) {
+    assert.ok(pagesOf.get(id)?.has(a) && pagesOf.get(id).has(b) && a <= b && first >= 1, id + ' 인쇄 쪽 구간');
+  }
+  for (const [id, labels] of Object.entries(printed.labels)) {
+    for (const [page, label] of Object.entries(labels)) assert.ok(pagesOf.get(id)?.has(Number(page)) && String(label).length, id + ' ' + page + '쪽 표시');
+    assert.equal(new Set(Object.values(labels)).size, Object.values(labels).length, id + ' 인쇄 쪽 표시가 겹치지 않는다');
+  }
+  let pairs = 0, decided = 0;
+  const without = [];
+  for (const note of notes) for (const source of note.sources) {
+    if (!source.image) continue;
+    pairs++;
+    const groups = printed.citations[source.id]?.[String(note.number)];
+    if (!source.previewPages) {
+      assert.ok(!groups && !('page' in source), '인용 ' + note.number + ': 인용면이 없으면 쪽을 적지 않는다');
+      without.push(note.number + '/' + source.id);
+      continue;
+    }
+    decided++;
+    assert.ok(groups?.length, '인용 ' + note.number + ' ' + source.id + ' 인용면 구간');
+    assert.equal(source.page, source.previewPages[0]);
+    for (const [a, b] of groups) for (let p = a; p <= b; p++) assert.ok(pagesOf.get(source.id).has(p), '인용 ' + note.number + ' ' + source.id + ' ' + p + '쪽 그림');
+    assert.deepEqual(groups.flatMap(([a, b]) => Array.from({length: b - a + 1}, (_, i) => a + i)).sort((x, y) => x - y), [...source.previewPages].sort((x, y) => x - y));
+    const first = Object.values(spans).flat().filter(s => s.number === note.number && s.sourceId === source.id);
+    assert.ok(first.length && first.every(s => s.sourcePage === source.page), '인용 ' + note.number + ' 누르면 열리는 쪽');
+  }
+  // 원전 그림이 있는 인용은 거의 모두 인용면이 있어야 한다. 빠진 것은 보고서(reports/dataset-*.json)에 이름이 남는다.
+  assert.ok(decided / pairs >= 0.98, '인용면이 정해진 인용 ' + decided + '/' + pairs + ' · 없는 것 ' + without.join(', '));
+});

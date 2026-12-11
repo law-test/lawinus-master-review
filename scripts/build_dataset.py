@@ -25,6 +25,11 @@ ap.add_argument('--app', required=True)
 ap.add_argument('--old', default=str(Path(__file__).resolve().parent / 'legacy'), help='옛 검토실의 참고문헌·원전 대응표(citation-data.json, reference-sources.json)가 있는 폴더')
 ap.add_argument('--out', default='', help='열람 서버에 올릴 자료를 둘 폴더(기본 <app>/.dataset/<edition>)')
 ap.add_argument('--added', default=str(Path(__file__).resolve().parent / 'sources-added.json'), help='10/24 뒤에 확보한 원전의 대응표')
+HERE = Path(__file__).resolve().parent
+ap.add_argument('--revised', default=str(HERE / 'sources-revised.json'), help='다시 엮은 발췌본과 법령 조문 확인면의 대응표(옛 대응표보다 먼저 본다)')
+ap.add_argument('--source-pages', default=str(HERE / 'source-pages.json'), help='원전 자산별 인쇄 쪽번호 표')
+ap.add_argument('--cited', default=str(HERE / 'cited-pages.json'), help='인용마다 원전의 어느 쪽에 근거가 있는지 적은 표(인용면)')
+ap.add_argument('--aliases', default=str(HERE / 'citation-aliases.json'), help='본문이 참고문헌과 다른 저자 이름으로 인용한 곳의 대응표')
 ap.add_argument('--no-images', action='store_true')
 ap.add_argument('--label', default='')
 args = ap.parse_args()
@@ -432,6 +437,12 @@ def match_added(ref):
         if n >= 12 and difflib.SequenceMatcher(None, want[:n], have[:n]).ratio() >= 0.9:
             return a
     return None
+revised_sources = json.loads(Path(args.revised).read_text(encoding='utf-8')) if Path(args.revised).exists() else []
+def match_revised(ref):
+    """다시 엮은 발췌본·법령 조문 확인면(scripts/sources-revised.json). 참고문헌 항목의 첫머리가 맞아야 한다."""
+    hits = [a for a in revised_sources if nfkc(ref['entry']).startswith(nfkc(a['match']['entryPrefix']))]
+    assert len(hits) <= 1, ('다시 엮은 자산이 한 항목에 둘 이상 걸린다', ref['entry'][:40])
+    return hits[0] if hits else None
 sources = []
 source_index = {}
 unmatched_refs = []
@@ -440,6 +451,11 @@ for ref in references:
     src = old_by_ref.get(o['id']) if o else None
     ref['old'] = o['id'] if o else None
     ref['source'] = None
+    a = match_revised(ref)
+    if a:
+        src = [{k: a[k] for k in ('id', 'sha256', 'pages', 'pageSizes', 'coverage', 'coverageLabel', 'targetPage')}]
+        ref['added'] = True
+        a['used'] = True
     if not src:
         a = match_added(ref)
         if a:
@@ -457,7 +473,8 @@ for ref in references:
     else:
         unmatched_refs.append({'id': ref['id'], 'entry': ref['entry'][:110], 'old': ref['old']})
     ref['sid'] = ref['id']      # 열람 앱의 자료 식별자는 참고문헌 항목마다 하나다(같은 PDF를 나눠 쓰는 편저 포함).
-REPORT['sources'] = {'withPdf': sum(1 for r in references if r['source']), 'withoutPdf': unmatched_refs}
+REPORT['sources'] = {'withPdf': sum(1 for r in references if r['source']), 'withoutPdf': unmatched_refs,
+                     'revisedUnused': [a['match']['entryPrefix'] for a in revised_sources if not a.get('used')]}
 
 # ---------------------------------------------------------------- 8. 본문 글자 흐름(쪽을 넘어 이어진다)
 body_last = ref_start - 1
@@ -536,6 +553,14 @@ def name_at(left, fam):
             cands.append(m.start())
     return min(cands) if cands else None
 
+# 본문이 참고문헌의 첫 저자와 다른 이름으로 적은 인용(예: 셋째 저자 이름으로 「Charles 등(1999)」).
+alias_rows = json.loads(Path(args.aliases).read_text(encoding='utf-8')) if Path(args.aliases).exists() else []
+aliases = []
+for row in alias_rows:
+    hits = [r for r in references if nfkc(r['entry']).startswith(nfkc(row['entryPrefix']))]
+    assert len(hits) == 1, ('이름 대응표의 참고문헌을 찾지 못했다', row)
+    aliases.append((hits[0], [keyname(row['name'])], row['year']))
+alias_used = []
 lower = text.lower().replace('’', "'")
 found = []      # {a,b,works:[{ref,a,b}],kind}
 unmatched = []
@@ -588,6 +613,14 @@ for m in re.finditer(r'\([^()]{0,260}\)', text):
                 best = (start, [ref])
             elif start == best[0]:
                 best[1].append(ref)
+        if not best:
+            for ref, fams, year in aliases:
+                left = lower[max(0, a - 90):a]
+                at = name_at(left, fams) if year in years else None
+                if at is not None:
+                    works.append({'ref': ref, 'a': max(0, a - 90) + at, 'b': b})
+                    alias_used.append({'page': stream[a]['L'].page, 'text': shown(max(0, a - 90) + at, b), 'reference': ref['entry'][:60]})
+                    break
         if best:
             # 같은 저자의 여러 해 「Jarvis(2006, 2009)」
             start = best[0]
@@ -656,6 +689,27 @@ def sentence_bounds(a, b):
                 break
     return start, end
 
+# 인용면: (원전 자산, 인용 문장 지문)마다 근거가 실린 쪽 구간. 첫 구간이 눌렀을 때 열리는 쪽이다.
+# 자산이 바뀌거나 문장이 바뀌면 맞지 않으므로 그 인용은 인용면 없이 둔다(보고서에 남긴다).
+cited_rows = json.loads(Path(args.cited).read_text(encoding='utf-8')) if Path(args.cited).exists() else []
+cited_by = {}
+for row in cited_rows:
+    cited_by[(row['asset'], row['sentence'])] = [[int(a), int(b)] for a, b in row['pages']]
+cited_seen = set()
+cited_missing = []
+cited_groups = defaultdict(dict)      # 문헌 → {인용 번호: [[시작, 끝], …]}
+def cited_pages(ref, sentence, n):
+    if not ref['source']:
+        return None
+    key = (ref['source'], hashlib.sha256(sentence.encode('utf-8')).hexdigest()[:16])
+    groups = cited_by.get(key)
+    have = {int(z['page']) for z in (ref['record'].get('pageSizes') or [])}
+    if groups and all(a in have and b in have and a <= b for a, b in groups):
+        cited_seen.add(key)
+        cited_groups[ref['sid']][str(n)] = sorted(groups)
+        return groups
+    cited_missing.append({'number': n, 'page': stream[found[n - 1]['a']]['L'].page, 'reference': ref['entry'][:70]})
+    return None
 notes = []
 spans = defaultdict(list)
 for n, f in enumerate(found, 1):
@@ -680,14 +734,21 @@ for n, f in enumerate(found, 1):
         by_page = rects_for(w['a'], w['b'])
         gid = f'c{n}-{k}'
         label = disp.strip('()')
+        groups = cited_pages(ref, sentence, n) if ref['sid'] not in seen else cited_groups[ref['sid']].get(str(n))
+        # 인용면을 정해 둔 인용은 그 쪽에서, 아니면 문헌의 첫 화면(옛 기준 쪽)에서 연다.
+        first = groups[0][0] if groups else None
         for p, rects in by_page.items():
-            spans[str(p)].append({'number': n, 'id': gid, 'sourceId': ref['sid'], 'sourcePage': ref.get('targetPage') if ref['source'] else None,
+            spans[str(p)].append({'number': n, 'id': gid, 'sourceId': ref['sid'], 'sourcePage': first if ref['source'] else None,
                                   'label': ref['entry'], 'cite': label, 'noteStart': ns, 'noteEnd': ne, 'rects': rects})
         if ref['sid'] not in seen:
             seen.add(ref['sid'])
             item = {'id': ref['sid'], 'label': ref['entry']}
             if ref['source']:
-                item.update({'image': True, 'page': ref.get('targetPage', 1), 'previewPages': [ref.get('targetPage', 1)]})
+                item['image'] = True
+                if groups:
+                    flat = [p for a, b in groups for p in range(a, b + 1)]
+                    item.update({'page': first, 'previewPages': flat})
+                # 인용면을 정하지 못한 인용에는 쪽을 적지 않는다(앱이 문헌의 첫 화면에서 열고 「인용면」이라 부르지 않는다).
             if ref['url']:
                 item['officialUrl'] = ref['url']
             srcs.append(item)
@@ -699,6 +760,11 @@ for p in spans:
 write(SRC / 'citation-source-spans.json', spans)
 write(OUT / 'metadata' / 'citations.json', {'notes': notes})
 cited = {w['ref']['id'] for f in found for w in f['works']}
+REPORT['citedPages'] = {'pairsWithSource': sum(len(v) for v in cited_groups.values()) + len(cited_missing),
+                        'withCitedPage': sum(len(v) for v in cited_groups.values()),
+                        'withoutCitedPage': cited_missing,
+                        'unusedRows': sum(1 for k in cited_by if k not in cited_seen)}
+REPORT['aliases'] = alias_used
 REPORT['citations'] = {'notes': len(notes), 'works': sum(len(f['works']) for f in found),
                        'byKind': {k: sum(1 for f in found if f['kind'] == k) for k in ('parenthetical', 'narrative', 'legislation')},
                        'unmatchedYearParentheses': unmatched,
@@ -738,6 +804,7 @@ for ref in references:
     catalog_sources.append(item)
 # 같은 PDF를 두 문헌이 나눠 쓰는 편저는 문헌별로 따로 보이게 한다.
 printed = {'ranges': {}, 'labels': {}, 'spreads': {}, 'citations': {}, 'editions': {}, 'extraSources': {}, 'alternateFolios': {}}
+source_pages = json.loads(Path(args.source_pages).read_text(encoding='utf-8')) if Path(args.source_pages).exists() else {}
 render_plan = []
 for ref in references:
     if not ref['source']:
@@ -750,6 +817,18 @@ for ref in references:
         assert b - a == pb - pa, ref['id']
         sizes = [z for z in sizes if a <= z['page'] <= b]
         printed['ranges'][ref['sid']] = [[a, b, pa]]     # 옛 검토 때 확인해 적어 둔 수록 범위와 인쇄 쪽
+    # 원전 자산마다 확인해 둔 인쇄 쪽번호(전문은 구간, 발췌본은 쪽마다).
+    table = source_pages.get(ref['source'])
+    if table:
+        have = {z['page'] for z in sizes}
+        ranges = [[a, b, p] for a, b, p in table.get('ranges', []) if a in have and b in have]
+        if ranges and ref['sid'] not in printed['ranges']:
+            printed['ranges'][ref['sid']] = ranges
+        marks = {str(k): v for k, v in table.get('labels', {}).items() if int(k) in have}
+        if marks:
+            printed['labels'][ref['sid']] = marks
+    if cited_groups.get(ref['sid']):
+        printed['citations'][ref['sid']] = {k: [[a, b] for a, b in v] for k, v in sorted(cited_groups[ref['sid']].items(), key=lambda t: int(t[0]))}
     manifest = {'sourceId': ref['sid'], 'pageCount': int(s['pages']), 'pages': sizes,
                 'availability': 'complete' if s.get('coverage') in ('full', 'chapter-in-book', 'chapter', 'accepted-manuscript', 'prepublication') else 'excerpt',
                 'coverageLabel': s.get('coverageLabel', '')}

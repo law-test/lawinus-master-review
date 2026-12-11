@@ -19,11 +19,16 @@ ap.add_argument('--pdf-dir', action='append', required=True)
 ap.add_argument('--width', type=int, default=1400)
 ap.add_argument('--quality', type=int, default=78)
 ap.add_argument('--workers', type=int, default=2)
+ap.add_argument('--changed', default='', help='원전 파일이 바뀌어 쪽 그림을 새로 만들어야 하는 문헌 이름(쉼표로 구분). 표식이 없는 옛 폴더에만 필요하다.')
 args = ap.parse_args()
 
 APP = Path(args.app)
+
 OUT = Path(args.out) if args.out else APP / '.dataset' / args.edition
 plan = json.loads((APP / 'reports' / f'sources-{args.edition}.json').read_text(encoding='utf-8'))
+
+# 표식(.asset)이 아직 없는 폴더는 이번 판에서 원전 파일이 바뀐 문헌만 비운다(--changed 로 알려 준다).
+FORCE_UNMARKED = {name.strip(): True for name in args.changed.split(',') if name.strip()}
 
 def find_pdf(asset):
     for d in args.pdf_dir:
@@ -39,6 +44,15 @@ def render(job):
     doc = pymupdf.open(pdf)
     dest = OUT / 'references' / 'pages' / sid
     dest.mkdir(parents=True, exist_ok=True)
+    # 문헌의 원전 파일이 바뀌면(발췌본을 다시 엮은 경우 등) 쪽 번호의 뜻이 달라지므로 그림을 모두 새로 만든다.
+    mark = dest / '.asset'
+    asset = Path(pdf).stem
+    known = mark.read_text(encoding='utf-8').strip() if mark.exists() else None
+    if known != asset:
+        if known is not None or FORCE_UNMARKED.get(sid):
+            for old in dest.glob('*.webp'):
+                old.unlink()
+        mark.write_text(asset + '\n', encoding='utf-8')
     made = 0
     for n in pages:
         target = dest / f'{n}.webp'

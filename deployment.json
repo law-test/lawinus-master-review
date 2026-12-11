@@ -29,7 +29,14 @@
   },
   "sources": {
     "references": 78,
-    "withPageImages": 64,
-    "pageImages": 2940
+    "withPageImages": 72,
+    "pageImages": 2955,
+    "lawArticleSheets": 8
+  },
+  "citedPages": {
+    "citations": 123,
+    "citationSourcePairs": 137,
+    "pairsWithCitedPage": 136,
+    "decidedOn": "2026-12-12"
   }
 }

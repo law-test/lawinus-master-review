@@ -53,7 +53,7 @@
   ]
  },
  "sources": {
-  "withPdf": 64,
+  "withPdf": 72,
   "withoutPdf": [
    {
     "id": "r002",
@@ -84,55 +84,35 @@
     "id": "r070",
     "entry": "국민연금법. 법률 제22096호, 2026. 10. 20. 시행. 제61조 및 법률 제8541호(2007. 7. 23.) 부칙 제8조.",
     "old": "ref-073"
-   },
-   {
-    "id": "r071",
-    "entry": "노인복지법 시행규칙. 보건복지부령 제1143호, 2025. 12. 29. 시행. 제24조 제1항 제1호.",
-    "old": "ref-074"
-   },
-   {
-    "id": "r072",
-    "entry": "노인복지법. 법률 제22020호, 2026. 10. 2. 시행. 제39조의9.",
-    "old": "ref-075"
-   },
-   {
-    "id": "r073",
-    "entry": "문화예술교육 지원법. 법률 제20494호, 2024. 10. 22. 시행. 제2조 제1호 및 제3조 제1항.",
-    "old": "ref-076"
-   },
-   {
-    "id": "r074",
-    "entry": "평생교육법. 법률 제21080호, 2026. 5. 12. 시행. 제2조 제1호.",
-    "old": "ref-077"
-   },
-   {
-    "id": "r075",
-    "entry": "미국. Older Americans Act of 1965, 42 U.S.C. § 3002(40). https://uscode.house.gov/us/usc/t42/s3002/",
-    "old": null
-   },
-   {
-    "id": "r076",
-    "entry": "일본. 高齢者虐待の防止、高齢者の養護者に対する支援等に関する法律. 平成17年法律第124号. 제2조 제1항. https://laws.e-gov.go.jp/law/417AC1000000124",
-    "old": null
-   },
-   {
-    "id": "r077",
-    "entry": "대만. 老人福利法. 1980. 1. 26. 제정. 제3조. https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL002543?date=1980012",
-    "old": null
-   },
-   {
-    "id": "r078",
-    "entry": "대만. 老人福利法. 1997. 6. 18. 개정. 제2조. https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL002543?date=1997061",
-    "old": null
    }
-  ]
+  ],
+  "revisedUnused": []
  },
+ "citedPages": {
+  "pairsWithSource": 137,
+  "withCitedPage": 136,
+  "withoutCitedPage": [
+   {
+    "number": 104,
+    "page": 45,
+    "reference": "Creswell, J. W., & Poth, C. N. (2021). 질적 연구방법론: 다섯 가지 접근 (조흥식, 정선욱, 김"
+   }
+  ],
+  "unusedRows": 0
+ },
+ "aliases": [
+  {
+   "page": 13,
+   "text": "Charles 등(1999)",
+   "reference": "Carstensen, L. L., Isaacowitz, D. M., & Charles, S. T. (1999"
+  }
+ ],
  "citations": {
-  "notes": 122,
-  "works": 136,
+  "notes": 123,
+  "works": 137,
   "byKind": {
    "parenthetical": 71,
-   "narrative": 42,
+   "narrative": 43,
    "legislation": 9
   },
   "unmatchedYearParentheses": [],
