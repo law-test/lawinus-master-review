@@ -34,13 +34,7 @@
  "toc": {
   "entries": 57,
   "links": 61,
-  "issues": [
-   {
-    "sheet": 10,
-    "text": "[1. 면담 질문지]",
-    "why": "138면의 표제는 「[1. 설문지]」로 목차와 문구가 다르다(번호로 연결)"
-   }
-  ]
+  "issues": []
  },
  "references": {
   "sheets": [
@@ -57,7 +51,7 @@
   "withoutPdf": [
    {
     "id": "r002",
-    "entry": "국립국어원(n.d.). 노인¹(老人). 표준국어대사전. https://stdict.korean.go.kr/search/searchView.do?word_no=68256&searchKeywordTo=",
+    "entry": "국립국어원(n.d.). 노인¹(老人). 표준국어대사전.",
     "old": null
    },
    {
@@ -100,13 +94,7 @@
   ],
   "unusedRows": 0
  },
- "aliases": [
-  {
-   "page": 13,
-   "text": "Charles 등(1999)",
-   "reference": "Carstensen, L. L., Isaacowitz, D. M., & Charles, S. T. (1999"
-  }
- ],
+ "aliases": [],
  "citations": {
   "notes": 123,
   "works": 137,
@@ -119,7 +107,7 @@
   "referencesNeverCited": [
    {
     "id": "r002",
-    "entry": "국립국어원(n.d.). 노인¹(老人). 표준국어대사전. https://stdict.korean.go.kr/search/searchView.do?word_no=68"
+    "entry": "국립국어원(n.d.). 노인¹(老人). 표준국어대사전."
    },
    {
     "id": "r011",
@@ -184,7 +172,7 @@
   ]
  },
  "pdf": {
-  "sha256": "434d8f8a39b84e0b7c3a16e8910f2d999d3fd49afdf16bcc170c95e4070920d2",
+  "sha256": "229d78dc1698ea7deb5d348b127fd938c9ce983bd7a1a54742da67388563faec",
   "pages": 148,
   "bodyFirstSheet": 12,
   "size": [

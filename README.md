@@ -82,7 +82,7 @@ master-20261210/references/pages/rNNN/P.webp      원전 P쪽(가로 1400픽셀)
 | `scripts/sources-revised.json` | 다시 엮은 발췌본(쪽 순서 정리, 빠진 인용면 보충, 방향 바로잡기)과 법령 조문 확인면의 대응표. 옛 대응표보다 먼저 본다 |
 | `scripts/source-pages.json` | 원전 파일별 인쇄 쪽번호 표(전문은 구간, 발췌본은 쪽마다) |
 | `scripts/cited-pages.json` | 인용면 표: 원전 파일과 인용 문장의 지문(SHA-256 앞 16자)마다 근거가 실린 쪽 구간. 논문 문장은 싣지 않는다 |
-| `scripts/citation-aliases.json` | 본문이 참고문헌의 첫 저자와 다른 이름으로 적은 인용의 대응(「Charles 등(1999)」 → Carstensen 외 1999) |
+| `scripts/citation-aliases.json` | 본문이 참고문헌의 첫 저자와 다른 이름으로 적은 인용의 대응. 지금은 비어 있다(12/10 검토용 PDF의 「Charles 등(1999)」은 최종심사본에서 「Carstensen등(1999)」으로 고쳐졌다) |
 | `scripts/law-pages.json`, `scripts/make_law_pages.py` | 인용된 법령 조문(공식 법령정보 누리집에서 확인한 글자 그대로)과 그것을 확인면 PDF로 만드는 스크립트 |
 
 쪽 그림과 글자층은 한글에서 출력한 논문 PDF에서 뽑은 것이며 원문 글자를 고치지 않았다.
@@ -120,7 +120,7 @@ npm ci && npm test
 
 Node.js 22.13 이상. `npm ci`, `npm run build`(타입 검사 + 번들), `npm test`(자료 정합성. `.dataset/`이 없으면 서버 자료 묶음은 건너뛴다).
 
-`node scripts/look.mjs dist <그림 폴더> [폭] [높이]`는 빌드한 사이트를 헤드리스 크롬으로 열어 첫 화면, 인용 누르기, 원전 쪽 넘기기, 목차·검색, 인쇄 쪽 이동, 목차 링크, 참고문헌 항목, 자료 목록, 전체보기·포스트잇(서버 저장 확인)·메뉴 접기를 차례로 해 보고 화면을 찍는다(Playwright 필요). `BACKEND=live`면 실제 열람 서버에, 기본값 `BACKEND=local`이면 `.dataset/`의 파일로 흉내 낸 서버에 요청한다. `node scripts/overlay.mjs dist <그림 폴더> <인쇄 쪽…>`은 글자층과 링크가 쪽 그림 위에 맞게 놓였는지 겹쳐 찍는다. `node scripts/cited.mjs dist [그림 폴더]`는 인용을 눌렀을 때 원전이 인용면에서 열리는지 아홉 곳에서 확인한다.
+`node scripts/look.mjs dist <그림 폴더> [폭] [높이]`는 빌드한 사이트를 헤드리스 크롬으로 열어 첫 화면, 인용 누르기, 원전 쪽 넘기기, 목차·검색, 인쇄 쪽 이동, 목차 링크, 참고문헌 항목, 자료 목록, 전체보기·포스트잇(서버 저장 확인)·메뉴 접기를 차례로 해 보고 화면을 찍는다(Playwright 필요). `BACKEND=live`면 실제 열람 서버에, 기본값 `BACKEND=local`이면 `.dataset/`의 파일로 흉내 낸 서버에 요청한다. `node scripts/overlay.mjs dist <그림 폴더> <인쇄 쪽…>`은 글자층과 링크가 쪽 그림 위에 맞게 놓였는지 겹쳐 찍는다. `node scripts/cited.mjs dist [그림 폴더]`는 인용을 눌렀을 때 원전이 인용면에서 열리는지 열 곳에서 확인한다. `node scripts/served.mjs dist <면 번호,…> [검색어=기대 …]`는 열람 서버가 지금 내주는 쪽 그림·쪽 글자가 `.dataset/`의 것과 같은지(판을 올린 뒤 바뀐 면이 실제로 바뀌었는지) 해시로 견주고, 검색어가 기대한 대로 찾아지는지 본다.
 
 `public/ocr/`(구절 인식: Tesseract.js와 한국어·영어 모델, Apache-2.0)는 사이트가 직접 제공한다. 실행 중에 부르는 바깥 주소는 열람 서버 하나다.
 

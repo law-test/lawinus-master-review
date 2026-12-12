@@ -8,7 +8,22 @@
   "domain": "master.lawinus.org",
   "edition": "master-20261210",
   "editionLabel": "2026. 12. 10. 최종심사본",
-  "thesisPdfSha256": "434d8f8a39b84e0b7c3a16e8910f2d999d3fd49afdf16bcc170c95e4070920d2",
+  "thesisPdfSha256": "229d78dc1698ea7deb5d348b127fd938c9ce983bd7a1a54742da67388563faec",
+  "thesisPdf": {
+    "producedBy": "Hwp 2022 12.0.0.3437 (Hancom PDF 1.3.0.547)",
+    "created": "2026-12-12T14:33:47+09:00",
+    "from": "최종심사본 한글 파일(SHA-256 039c6c74c7f1e31f2d6b47e131d87960017aaac919017b3c4fb954e9c300d1c2)",
+    "replaces": "434d8f8a39b84e0b7c3a16e8910f2d999d3fd49afdf16bcc170c95e4070920d2",
+    "changedSheets": [
+      13,
+      21,
+      22,
+      131,
+      138,
+      142,
+      143
+    ]
+  },
   "pages": 148,
   "basedOn": {
     "repository": "law-test/lawinus-paper-review",
